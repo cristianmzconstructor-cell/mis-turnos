@@ -1,0 +1,12 @@
+MIS TURNOS - Piscicultura Aucha
+================================
+Contenido (sube TODO esto junto a Netlify, manteniendo la carpeta "icons"):
+  index.html
+  sw.js
+  manifest.webmanifest
+  xlsx.full.min.js
+  icons/ (icon-192.png, icon-512.png, apple-touch-icon.png)
+
+En Netlify: Deploys -> arrastra esta carpeta completa a "Drag and drop your site output folder here".
+Tus calendarios guardados en cada celular NO se pierden al actualizar.
+Primera vez en el celular: cierra la app por completo y ábrela con internet (dos veces si hace falta).
