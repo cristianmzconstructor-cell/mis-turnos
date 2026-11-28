@@ -3,7 +3,7 @@
    - Si no hay internet, usa la última copia guardada (funciona sin conexión).
    - Los demás archivos (íconos, xlsx, manifest) se guardan al usarlos.
    Para forzar una actualización en el futuro, cambia el número de VERSION. */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = 'mis-turnos-' + VERSION;
 
 self.addEventListener('install', () => { self.skipWaiting(); });

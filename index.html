@@ -735,6 +735,16 @@ function parseMainSheet(aoa){
       if(n>=1 && n<=31) dayCols.push({col:c, day:n});
     }
   }
+  // Si hay números de día repetidos (ej: días del mes anterior al inicio o del mes siguiente al final),
+  // se usa solo la secuencia continua 1, 2, 3... más larga; así un "1" de otro mes no pisa al día 1.
+  let bestRun = [];
+  dayCols.forEach((dc,i)=>{
+    if(dc.day!==1) return;
+    const run = [dc];
+    for(let j=i+1; j<dayCols.length && dayCols[j].day===run[run.length-1].day+1; j++) run.push(dayCols[j]);
+    if(run.length>bestRun.length) bestRun = run;
+  });
+  if(bestRun.length>=28) dayCols.splice(0, dayCols.length, ...bestRun);
   if(dayCols.length===0) return null;
   const numDays = Math.max(...dayCols.map(d=>d.day));
 
